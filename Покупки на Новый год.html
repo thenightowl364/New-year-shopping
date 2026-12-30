@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Покупки на Новый год</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a15);--ink:light-dark(#10231c,#eef5f0);--dim:light-dark(#56675f,#a3b6ac);--line:light-dark(#dde5e0,#24392f);--field:light-dark(#f1f5f2,#14281f);--fir:light-dark(#0f4231,#0f3a2c);--or:#ff8a1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:10px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+.main{background:var(--or);color:#2b1300;font-weight:500;padding:0 18px}
+.field{width:100%;min-height:44px;border:1.5px solid transparent;border-radius:10px;background:var(--field);padding:0 12px}
+.field::placeholder{color:var(--dim);opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--fir);color:#fff;position:relative;overflow:hidden}
+.top .wrap{position:relative;padding-block:26px 24px}
+.top svg{position:absolute;right:max(-30px,calc(50% - 640px));bottom:-46px;width:clamp(210px,40vw,330px);height:auto}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;font-weight:600;max-width:min(62%,11em);text-wrap:balance}
+#cd{margin-top:14px;position:relative}#cd p{font-size:14px;color:#cfe3d8}
+#cd.party p{font-size:clamp(20px,5.5vw,28px);font-weight:600;color:#ffb347}
+#cd div{display:flex;gap:clamp(10px,3vw,20px);font-variant-numeric:tabular-nums}
+#cd span{font-size:13px;color:#cfe3d8}#cd b{display:block;font-size:clamp(26px,6.5vw,38px);line-height:1.1;font-weight:600;color:#ffb347}
+#sum{margin-top:14px;font-size:17px;max-width:60%;min-height:1.45em}
+.bar{margin-top:12px;height:10px;border-radius:5px;background:#ffffff38;width:min(56%,420px);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--or);border-radius:5px;transition:width .3s}
+</style>
+<header class="top"><svg viewBox="0 0 330 250" aria-hidden="true">
+<defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff7a10"/></linearGradient>
+<clipPath id="c1"><ellipse cx="118" cy="150" rx="72" ry="66"/></clipPath><clipPath id="c2"><ellipse cx="236" cy="136" rx="84" ry="77"/></clipPath></defs>
+<g stroke="#1d6a4c" stroke-width="7" stroke-linecap="round" fill="none"><path d="M20 60Q150 20 330 44" stroke="#7a4a24"/>
+<path d="M60 49l-26-28M60 49l-34 14M95 40L72 8M95 40L66 66M132 34L112 0M132 34l-24 32M170 30L154-4M170 30l-18 36M208 30l-8-34M208 30l-12 40M246 32l0-34M246 32l-4 40M284 37l6-34M284 37l2 40"/></g>
+<g stroke="#2b8a63" stroke-width="5" stroke-linecap="round" fill="none"><path d="M78 44L52 14M78 44L46 62M114 37L92 4M114 37L88 66M151 32L134-2M151 32l-21 34M189 30l-12-34M189 30l-15 38M227 31l-4-34M227 31l-8 41M265 34l3-34M265 34l-1 41"/></g>
+<ellipse cx="236" cy="136" rx="84" ry="77" fill="url(#m)"/><path clip-path="url(#c2)" d="M330 60Q318 196 160 214L340 240Z" fill="#e25c00" opacity=".55"/>
+<ellipse cx="204" cy="100" rx="24" ry="13" fill="#ffd694" opacity=".7" transform="rotate(-32 204 100)"/>
+<path d="M240 72q4-14-4-24" stroke="#5b3a1c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M242 66q26-34 66-20q-24 34-66 20Z" fill="#3fa36f"/><path d="M242 66q34-6 66-20" stroke="#1d6a4c" stroke-width="2.5" fill="none"/>
+<ellipse cx="118" cy="150" rx="72" ry="66" fill="url(#m)"/><path clip-path="url(#c1)" d="M200 90Q186 200 56 214L200 230Z" fill="#e25c00" opacity=".55"/>
+<ellipse cx="91" cy="120" rx="20" ry="11" fill="#ffd694" opacity=".7" transform="rotate(-32 91 120)"/>
+<path d="M120 96l5 5 7-2-2 7 5 5-7 2-3 6-4-6-7 0 3-6-4-6Z" fill="#2b7a55"/>
+</svg>
+<div class="wrap"><h1>Покупки на Новый год</h1><div id="cd" role="timer" aria-label="До Нового года"><p id="cd-t">До Нового года</p><div id="cd-n"><span><b id="cd-d">0</b>дн</span><span><b id="cd-h">00</b>ч</span><span><b id="cd-m">00</b>мин</span><span><b id="cd-s">00</b>сек</span></div></div><p id="sum" role="status">Загружаю список…</p><div class="bar"><i id="bar"></i></div></div></header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-block:10px}
+.tabs{display:flex;background:var(--field);border-radius:12px;padding:3px;flex:1 1 310px;max-width:520px}
+.tabs button{flex:1 1 auto;min-height:44px;padding:0 4px;white-space:nowrap;font-size:clamp(13px,3.8vw,16px);font-weight:500;color:var(--dim)}
+.tabs button[aria-selected=true]{background:var(--fir);color:#fff}
+.hide{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:var(--dim)}
+input[type=checkbox]{appearance:none;flex:none;margin:0;width:26px;height:26px;border:2px solid var(--dim);border-radius:8px;background:var(--bg) center/18px no-repeat;cursor:pointer}
+input[type=checkbox]:checked{background-color:var(--or);border-color:var(--or);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 9.5l4 4 8-9' fill='none' stroke='%232b1300' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+input[type=checkbox]:indeterminate{border-color:var(--or);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 9h12' stroke='%23ff8a1f' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.hide input{width:22px;height:22px;border-radius:6px}
+</style>
+<div class="nav"><div class="wrap"><div class="tabs" role="tablist">
+<button role="tab" id="t-dish" aria-controls="v-dish" aria-selected="true">По блюдам</button><button role="tab" id="t-shop" aria-controls="v-shop" aria-selected="false">По магазинам</button><button role="tab" id="t-cat" aria-controls="v-cat" aria-selected="false">По категориям</button></div>
+<label class="hide"><input type="checkbox" id="hide">Скрыть купленное</label></div></div>
+
+<style>
+main{padding-block:20px 110px}
+.new{display:flex;gap:8px;max-width:560px;margin-bottom:26px}
+.new .main{flex:none}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:34px 40px;align-items:start}
+.g{border-top:4px solid var(--c,var(--fir));padding-top:8px}
+.gh{display:flex;align-items:center;gap:4px}
+.gh h2{flex:1;font-size:22px;line-height:1.15;font-weight:600;overflow-wrap:anywhere}
+.gh .n{color:var(--dim);font-size:14px;white-space:nowrap;margin-right:4px}
+.ic{width:44px;flex:none;display:grid;place-items:center;color:var(--dim)}.ic:hover{background:var(--field);color:var(--ink)}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.r{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);min-height:52px}
+.r label{flex:1;display:flex;align-items:center;gap:9px;padding-block:8px;cursor:pointer}
+.r .em{flex:none;width:26px;font-size:21px;line-height:1;text-align:center}.r.done .em{opacity:.45}
+.r .t{flex:1;overflow-wrap:anywhere}.r .q{color:var(--dim);white-space:nowrap}
+.r .s{display:block;font-size:14px;color:var(--dim)}.r .s span+span::before{content:" · "}.r .s .x{text-decoration:line-through}
+.r.done .nm{text-decoration:line-through;color:var(--dim)}
+.chip{appearance:none;flex:none;width:auto;max-width:116px;min-height:36px;border-radius:18px;border:1.5px solid var(--c,var(--dim));background:var(--bg);padding:0 12px;font-size:14px;text-overflow:ellipsis;cursor:pointer}
+.chip.no{border-style:dashed;color:var(--dim)}
+.add{margin-top:8px}
+@media(max-width:480px){.chip{max-width:98px;padding:0 10px}.r{gap:2px}}
+.empty{max-width:34em;color:var(--dim);margin-bottom:24px}
+</style>
+<main class="wrap">
+<p id="empty" class="empty" hidden>Здесь пока пусто. Напишите блюдо и через двоеточие продукты, например «Оливье: горошек 1 банка, картошка 4 шт, майонез», — и список готов.</p>
+<section id="v-dish" role="tabpanel" aria-labelledby="t-dish"><form class="new" id="f-dish"><input class="field" id="new-dish" aria-label="Новое блюдо" placeholder="Новое блюдо" autocomplete="off" enterkeyhint="done"><button class="main">Добавить</button></form><div class="groups" id="g-dish"></div></section>
+<section id="v-shop" role="tabpanel" aria-labelledby="t-shop" hidden><form class="new" id="f-shop"><input class="field" id="new-shop" aria-label="Новый магазин" placeholder="Новый магазин" autocomplete="off" enterkeyhint="done"><button class="main">Добавить</button></form><div class="groups" id="g-shop"></div></section>
+<section id="v-cat" role="tabpanel" aria-labelledby="t-cat" hidden><form class="new" id="f-cat"><input class="field" id="new-cat" aria-label="Новый продукт" placeholder="Новый продукт" autocomplete="off" enterkeyhint="done"><button class="main">Добавить</button></form><div class="groups" id="g-cat"></div></section>
+</main>
+
+<style>
+dialog{border:0;border-radius:18px;padding:20px;width:min(440px,calc(100vw - 24px));max-height:90vh;overflow:auto;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#04120ca8}
+dialog h2{font-size:22px;font-weight:600;margin-bottom:12px}
+dialog label{display:block;font-size:14px;color:var(--dim);margin-bottom:12px}dialog .field{display:block;font-size:16px;color:var(--ink);margin-top:4px}
+.ln{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.nm2{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px}#i-em{text-align:center;font-size:20px;padding:0 4px}
+.pal{display:flex;overflow-x:auto;margin:-4px 0 10px}.pal button{flex:none;width:44px;font-size:22px;padding:0}.pal button:hover{background:var(--field)}
+.act{display:flex;gap:8px;margin-top:8px}.act .del{color:light-dark(#b3261e,#ff9a8f);margin-right:auto;padding:0 8px}.act .can{padding:0 12px}
+#toast{position:fixed;z-index:9;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:12px;background:#10231c;color:#fff;border:1px solid #3b5a4c;border-radius:12px;padding:4px 16px;min-height:48px}
+#toast button{color:#ffb265;font-weight:500;padding:0 6px}
+</style>
+<dialog id="d-item"><form method="dialog" id="fi"><h2>Продукт</h2><div class="nm2"><label>Название<input class="field" id="i-name" autocomplete="off" required></label><label>Эмодзи<input class="field" id="i-em" autocomplete="off"></label></div><div class="pal" id="pal" aria-label="Выбрать эмодзи"></div><div class="ln"><label>Где купить<select class="field" id="i-shop"></select></label><label>Категория<select class="field" id="i-cat"></select></label></div><div id="i-lines"></div>
+<div class="act"><button type="button" class="del" id="i-del">Удалить</button><button type="button" class="can" id="i-can">Отмена</button><button class="main">Сохранить</button></div></form></dialog>
+<dialog id="d-group"><form method="dialog" id="fg"><h2 id="g-title"></h2><label>Название<input class="field" id="g-name" autocomplete="off" required></label>
+<div class="act"><button type="button" class="del" id="g-del">Удалить</button><button type="button" class="can" id="g-can">Отмена</button><button class="main">Сохранить</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="toast-t"></span><button id="toast-b" hidden>Вернуть</button></div>
+
+<p id="nosave" class="wrap" hidden style="padding-block:12px;background:#ffb347;color:#2b1300;font-weight:500">Здесь список не сохранится после закрытия. Откройте файл в обычном браузере: Chrome, Safari, Firefox или Яндекс.</p>
+<script>
+/* Автономная версия: список лежит в localStorage этого браузера */
+{
+const KEY='ny-shopping-list',subs={};
+const first=()=>({shops:{samokat:{name:'Самокат',at:1},vkusvill:{name:'ВкусВилл',at:2},lavka:{name:'Лавка',at:3}},dishes:{olivie:{name:'Оливье',at:1}},
+  items:Object.fromEntries(['Горошек','Картошка','Морковь','Яйца','Докторская колбаса','Солёные огурцы','Майонез'].map((name,i)=>['ol'+i,{name,qty:'',dish:'olivie',shop:'',bought:false,at:i+1}]))});
+let D,ok=true;
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.items&&v.shops&&v.dishes)D=v}catch{}D=D||first()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{ok=false}document.getElementById('nosave').hidden=ok};
+const fire=c=>subs[c]?.({docs:Object.entries(D[c]).map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}});
+load();save();
+const edit=(c,f)=>{if(ok)load();f(D[c]);save();fire(c)};
+const doc=p=>{const[c,i]=p.split('/');return{
+  set:async d=>edit(c,o=>{o[i]=d}),
+  update:async d=>edit(c,o=>{if(o[i])o[i]={...o[i],...d}}),
+  delete:async()=>edit(c,o=>{delete o[i]})}};
+window.claude={use:async()=>({doc,collection:c=>({onSnapshot:f=>{subs[c]=f;fire(c)}})})};
+addEventListener('storage',e=>{if(e.key===KEY){load();for(const c in subs)fire(c)}});
+}
+</script>
+
+<script>
+{
+const $=i=>document.getElementById(i), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const COL=['#e5147a','#2f9e44','#1f74d8','#c08a00','#7d4fd6','#0f8f95','#c2410c','#66788a'];
+const IC={more:'<svg viewBox="0 0 20 20"><path d="M12.5 4l3.5 3.5L7 16.5H3.5V13z"/></svg>',copy:'<svg viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>'};
+const S={dishes:[],shops:[],items:[]}, got={};
+let db=null, hideDone=false, drafts={};
+const mem=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+
+/* ---------- разбор текста и количеств ---------- */
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function parseLine(s){
+  s=s.replace(/^[\s•*–—-]+/,'').replace(/\s+/g,' ').trim(); if(!s)return null;
+  const em=(s.match(EM)||[''])[0]; if(em)s=s.slice(em.length).trim(); if(!s)return null;
+  const m=s.match(/^(.+?)(?:\s*[—–:-])?\s+(\d+(?:[.,]\d+)?(?:\s*[а-яёa-z]+\.?)?)$/i);
+  return m?{name:cap(m[1]),qty:m[2],em}:{name:cap(s),qty:'',em};
+}
+const parseMany=s=>s.replace(/(\d),(\d)/g,'$1\u0001$2').split(/[\n;,]+/).map(x=>parseLine(x.replace(/\u0001/g,','))).filter(Boolean);
+const FORMS=[[/^бан(к|\.|$)/,'банка','банки','банок'],[/^пач/,'пачка','пачки','пачек'],[/^уп/,'упаковка','упаковки','упаковок'],[/^пуч/,'пучок','пучка','пучков'],[/^бут/,'бутылка','бутылки','бутылок']];
+const num=n=>String(Math.round(n*1000)/1000).replace('.',',');
+function plural(n,f){if(n%1)return f[2];const a=n%10,b=n%100;return a===1&&b!==11?f[1]:a>1&&a<5&&(b<12||b>14)?f[2]:f[3]}
+function sumQty(list){
+  const by=new Map(),raw=[];
+  for(const q of list){ if(!q)continue;
+    const m=String(q).trim().match(/^(\d+(?:[.,]\d+)?)\s*([а-яёa-z]*)\.?$/i); if(!m){raw.push(q);continue}
+    let n=parseFloat(m[1].replace(',','.')),u=m[2].toLowerCase();
+    if(u==='кг'){n*=1000;u='г'}else if(u==='гр')u='г';else if(u==='л'){n*=1000;u='мл'}else if(!u||/^шт/.test(u))u='шт';
+    else{const f=FORMS.find(f=>f[0].test(u));if(f)u=f[1]}
+    by.set(u,(by.get(u)||0)+n);
+  }
+  const out=[...by].map(([u,n])=>{
+    if(u==='г')return n>=1000?num(n/1000)+' кг':num(n)+' г'; if(u==='мл')return n>=1000?num(n/1000)+' л':num(n)+' мл';
+    const f=FORMS.find(f=>f[1]===u);return num(n)+' '+(f?plural(n,f):u)});
+  return out.concat(raw).join(' + ');
+}
+
+/* ---------- категории: угадываем по названию, ручной выбор хранится в продукте (cat) ---------- */
+const CATS=[['veg','Овощи и зелень','#3c9a3f'],['fruit','Фрукты и ягоды','#ff8a1f'],['meat','Мясо и птица','#c62f3b'],['sausage','Колбаса и ветчина','#d9607a'],['fish','Рыба и морепродукты','#1f86c4'],['cheese','Сыр','#e0a800'],['dairy','Молочное и яйца','#7fa8d6'],['bread','Хлеб и тесто','#b9773a'],['canned','Консервы и соленья','#6f8a2a'],['sauce','Соусы, масло, специи','#a8501f'],['dry','Крупы, мука, сахар','#a08a62'],['sweet','Сладости и снеки','#8a4bb0'],['drink','Напитки','#0f8f95'],['home','Для дома','#66788a'],['other','Другое','var(--dim)']];
+const E='(?![а-я])'; // конец слова
+// порядок важен: «оливковое масло» раньше «масла», «яблочный сок» раньше «яблок»
+const RULES=[
+['home','салфет|свеч|фольг|пергамент|бумаг|бумаж|полотен|губк|средств|скатерт|стаканчик|одноразов|хлопушк|бенгальск|зубочист|зубн|шпажк|пакеты|мешки|пленк|туалетн|гирлянд'],
+['sauce','майонез|кетчуп|горчиц|хрен|соус|уксус|маринад|оливковое|оливкового|подсолнечн|растительн|кунжут|соль'+E+'|специ|приправ|лавров|томатн[а-я]* паст|аджик|бульон|паприк|куркум|кориц|мускат|васаби|карри|гвоздик|кардамон|перец (?:черн|молот|горошк|душист)|черный перец|молотый перец|душистый перец'],
+['dry','мук[аиу]'+E+'|рис'+E+'|греч|макарон|спагет|паста|лапш|круп|булгур|кускус|чечев|сахар|дрожж|разрыхл|сода'+E+'|ванил|крахмал|желатин|агар|панировоч|кокосов[а-я]* стружк|овсян|хлопья|нори|манк|манная|перлов|нут'+E+'|лимонная кислота'],
+['drink','шампанск|вин[оа]'+E+'|игрист|просекко|водк|коньяк|виски|ром'+E+'|пив[оа]'+E+'|ликер|мартини|вермут|джин'+E+'|сок[и]?'+E+'|морс|лимонад|кола'+E+'|кока|пепси|минерал|вод[аы]'+E+'|газировк|чай|чая|кофе|какао|тоник|компот|квас'+E+'|глинтвейн|сидр|тархун|лед'+E],
+['canned','горошек|горошка|кукуруз[аыу]'+E+'|оливки|оливок|маслин|каперс|корнишон|шпрот|тунец|фасоль|печень трески|икра (?:кабач|баклаж)|кабачковая икра|огурцы бочков|соленья'],
+['pick'],
+['fish','рыб|сельд|селед|семг|форел|лосос|скумбр|икр|кревет|кальмар|краб|миди|осьмин|горбуш|треск|минтай|судак|анчоус|морепродукт|угорь|морской коктейль|щук|дорад|сибас|осетр|гребешк'],
+['bread','хлеб|батон(?!чик)|багет|лаваш|булк|булоч|булочк|тарталет|тост|тесто|теста|лепешк|тортиль|круассан|корж|чиабат|бородинск'],
+['sweet','шоколад|конфет|торт|печенье|печенья|пирожн|мармелад|зефир|мороженое|чипс|орех|орешк|арахис|фисташ|миндал|кешью|фундук|сухар|крекер|вафл|халв|мед'+E+'|варень|джем|сгущ|пряник|изюм|курага|кураги|чернослив|финик|карамел|козинак|попкорн|батончик|сироп|пастил|цукат|семечк|кукурузные палоч'],
+['cheese','сырн[а-я]* нарезк|нарезк[а-я]* сыр'],
+['sausage','колбас|ветчин|бекон|сосиск|сардельк|салями|сервелат|хамон|прошутто|карбонад|буженин|балык|нарезк|паштет|пепперони|чоризо|сырокопч|сыровял'],
+['cheese','плавлен|сыр(?:а|ы|ы?н[а-я]*)?'+E+'|пармезан|моцарел|фет[аы]'+E+'|брынз|камамбер|бри'+E+'|дорблю|дор блю|горгонзол|маскарпоне|гауда|чеддер|маасдам|рикот|бурат|буррат|сулугун|филадельфия|адыгейск|халуми'],
+['dairy','яйц|яиц|яичн|молок|сливк|сливоч|сметан|творо|кефир|йогурт|ряженк|масло|масла|сырок|сырки|сырник'],
+['meat','мяс|говя|свин|кури|кура'+E+'|индейк|индюш|утк|утин|утин|гус[ья]'+E+'|баран|ягнят|телят|фарш|филе|стейк|ребр|шашлык|печень|язык|окорок|рульк|ножки|голен|грудк|бедр|крыл|сердечк|холодец|студень|пельмен|котлет|кролик|вырезк'],
+['fruit','мандарин|апельсин|яблок|яблоч|груш|банан|виноград|лимон|лайм|гранат|ананас|киви|хурм|клубник|малин|голубик|черник|ежевик|клюкв|брусник|вишн|черешн|ягод|фрукт|грейпфрут|помело|манго|персик|нектарин|слив[аы]'+E+'|инжир|дын|арбуз|смородин|облепих|маракуй|личи'+E],
+['veg','картоф|картош|морков|лук'+E+'|лука'+E+'|порей|чеснок|огур|помидор|томат|черри|перец|перц|капуст|свекл|кабач|баклаж|редис|редьк|тыкв|салат|руккол|укроп|петруш|кинз|базилик|зелень|шпинат|сельдер|гриб|шампин|вешен|авокадо|имбир|айсберг|спарж|брокколи|мята|розмарин|тимьян|овощ|цукини'],
+].map(([c,w])=>[c,new RegExp('(?:^|[^а-яa-z])(?:'+(w||'солен|марин|квашен|консерв')+')')]);
+const NOPICK=/рыб|сельд|селед|семг|форел|лосос|скумбр|мяс|свин|кури|масл|сыр|крекер|арахис|орех|карамел|сало/;
+function guess(name){const n=norm(name);for(const[c,re]of RULES)if(re.test(n)){if(c!=='pick')return c;if(!NOPICK.test(n))return'canned'}return'other'}
+const catOf=x=>CATS.some(c=>c[0]===x.cat)?x.cat:guess(x.name);
+
+/* ---------- эмодзи: подбираем по названию, свой хранится в продукте (emoji) ---------- */
+const CE={veg:'🥬',fruit:'🍎',meat:'🥩',sausage:'🥓',fish:'🐟',cheese:'🧀',dairy:'🥛',bread:'🍞',canned:'🥫',sauce:'🧂',dry:'🌾',sweet:'🍬',drink:'🥤',home:'🧻',other:'🛒'};
+const EMO=[
+['🕯️','свеч'],['🎆','бенгальск|хлопушк|фейерверк'],['🛍️','пакеты|мешки'],['🍽️','тарелк|одноразов|стаканчик|шпажк'],
+['🥚','яйц|яиц|яичн'],['🧴','майонез|соус'],['🍅','кетчуп|томат|помидор|черри'],['🍾','шампанск|игрист|просекко'],['🍷','вин[оа]'+E+'|глинтвейн'],['🍺','пив[оа]'+E],['🥃','виски|коньяк|ром'+E],['🍸','водк|мартини|вермут|джин'+E+'|ликер'],['🧃','сок[и]?'+E+'|морс|компот'],['💧','вод[аы]'+E+'|минерал'],['🧊','лед'+E],['🍵','чай|чая'],['☕','кофе|какао'],
+['🍋','лимон(?!ад)|лайм'],['🥫','горошек|горошка|томатн[а-я]* паст|фасоль'],['🌽','кукуруз'],['🫒','олив|маслин'],
+['🍄','гриб|шампин|вешен|опят|лисич'],['🥒','огур|корнишон|кабач|цукини'],['🌶️','перец чили|перец острый|острый перец|чили|аджик'],['🧂','соль'+E+'|(?:черный|молотый|душистый) перец|перец (?:черн|молот|горошк|душист)|специ|приправ|паприк|куркум'],['🫑','перец|перц'],['🌿','укроп|петруш|кинз|базилик|зелень|розмарин|тимьян|мята|лавров'],['🥬','капуст|салат|айсберг|руккол|шпинат|сельдер|порей'],['🥔','картоф|картош'],['🥕','морков'],['🧅','лук'+E+'|лука'+E],['🧄','чеснок'],['🥑','авокадо'],['🍆','баклаж'],['🥦','брокколи'],['🎃','тыкв'],['🍠','свекл|батат'],
+['🦀','краб'],['🍤','кревет|королевск[а-я]* креветк'],['🦑','кальмар'],['🦪','миди|устриц|гребешк'],['🍣','семг|форел|лосос|икр|нори'],
+['🍪','печенье|печенья|пряник|вафл|крекер'],['🍰','торт(?!иль)|корж|пирожн'],['🍨','мороженое'],['🍫','шоколад|батончик'],['🍯','мед'+E],['🍬','конфет|мармелад|зефир|карамел|халв'],['🌰','орех|орешк|каштан|миндал|фундук|кешью|фисташ'],['🥜','арахис'],['🍿','попкорн|чипс|сухар'],['🍇','виноград|изюм'],
+['🥖','багет|батон(?!чик)'],['🥐','круассан'],['🫓','лаваш|лепешк|тортиль|пита'+E],['🥧','тарталет|тесто|теста'],
+['🌭','сосиск|сардельк'],['🥓','бекон'],['🍖','колбас|ветчин|салями|буженин|окорок|рульк|ребр|шашлык|фарш|холодец|студень|балык'],['🍗','кури|кура'+E+'|индейк|индюш|утк|утин|гус[ья]'+E+'|голен|крыл|бедр|грудк'],
+['🧈','сливочное масло|масло сливочн|масло'+E+'$'],['🧀','сырн|плавлен'],['🍚','рис'+E],['🍝','макарон|спагет|паста|лапш'],['🍛','карри'],['🥣','сметан|йогурт|творог|греч|овсян|хлопья|круп|манк'],['🍮','желатин'],
+['🍊','мандарин|апельсин'],['🍎','яблок'],['🍐','груш'],['🍌','банан'],['🍍','ананас'],['🥝','киви'],['🍓','клубник'],['🫐','голубик|черник'],['🍒','вишн|черешн|клюкв|брусник|смородин|малин|гранат'],['🍑','персик|нектарин|курага|кураги'],['🥭','манго'],['🍉','арбуз'],['🍈','дын'],['🥥','кокос'],['🍅','хурм'],
+].map(([e,w])=>[e,new RegExp('(?:^|[^а-яa-z])(?:'+w+')')]);
+const autoEmoji=(name,cat)=>{const n=norm(name),c=cat||guess(name);
+  if(c==='sauce'&&/масло/.test(n))return'🫒';if(c==='cheese')return'🧀';if(c==='home')return EMO.slice(0,4).find(r=>r[1].test(n))?.[0]||CE.home;
+  if(/^(?:сельд|селед|рыб)/.test(n))return'🐟';return EMO.find(r=>r[1].test(n))?.[0]||CE[c]};
+const emojiOf=x=>x.emoji||autoEmoji(x.name,catOf(x));
+const EM=/^(?:\p{RI}\p{RI}|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*)/u;
+const PAL=['🎄','🎁','⭐','❤️','🎉','🥂','🍊','🍎','🥔','🥕','🧅','🥒','🍅','🫑','🌿','🍄','🥫','🥚','🧀','🥛','🧈','🍗','🥩','🍖','🐟','🍤','🍣','🥖','🍞','🍰','🍫','🍬','🥜','🍾','🍷','🧃','☕','🧂','🧻','🕯️'];
+
+/* ---------- запись ---------- */
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8), q={};
+function write(path,op,data){
+  if(!db){toast('Список ещё не загрузился');return Promise.resolve(false)}
+  const go=()=>op==='delete'?db.doc(path).delete():db.doc(path)[op](data);
+  const run=async()=>{try{await go();return true}catch(e){
+    if(e.code==='unavailable'||e.code==='resource_exhausted'){await new Promise(r=>setTimeout(r,700+Math.random()*900));try{await go();return true}catch(e2){e=e2}}
+    toast(e.code==='invalid_argument'?'Не сохранилось. Для правок нужен доступ редактора':'Не сохранилось. Проверьте связь и повторите');return false}};
+  return q[path]=(q[path]||Promise.resolve()).then(run);
+}
+async function many(ops){for(let i=0;i<ops.length;i+=8)await Promise.all(ops.slice(i,i+8).map(o=>write(...o)))}
+const body=({id,...d})=>d;
+let tt;
+function toast(t,undo){$('toast-t').textContent=t;$('toast-b').hidden=!undo;$('toast-b').onclick=()=>{$('toast').hidden=true;undo()};$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,undo?8000:3500)}
+
+function addItems(text,dish,shop,cat){
+  const now=Date.now();
+  many(parseMany(text).map((p,i)=>{
+    const same=S.items.filter(x=>norm(x.name)===norm(p.name)),known=same.find(x=>x.shop),c=cat||same.find(x=>x.cat)?.cat||'';
+    return['items/'+id(),'set',{name:p.name,qty:p.qty,dish:dish||'',shop:shop||(known?known.shop:''),cat:c===guess(p.name)?'':c,emoji:p.em||same.find(x=>x.emoji)?.emoji||'',bought:false,at:now+i}]}));
+}
+function addDish(text){
+  const k=text.search(/[:\n]/),name=cap((k<0?text:text.slice(0,k)).trim()),rest=k<0?'':text.slice(k+1); if(!name)return;
+  let d=S.dishes.find(x=>norm(x.name)===norm(name)),i=d?d.id:id();
+  if(!d)write('dishes/'+i,'set',{name,at:Date.now()}); else if(!rest)toast('Такое блюдо уже есть');
+  if(rest)addItems(rest,i,'');
+  return i;
+}
+function addShop(text){
+  const name=text.trim(); if(!name)return'';
+  const s=S.shops.find(x=>norm(x.name)===norm(name)); if(s){return s.id}
+  const i=id();write('shops/'+i,'set',{name,at:Date.now()});return i;
+}
+function toggle(ids){
+  const L=ids.map(i=>S.items.find(x=>x.id===i)).filter(Boolean),on=!L.every(x=>x.bought);
+  many(L.filter(x=>!!x.bought!==on).map(x=>['items/'+x.id,'update',{bought:on}]));
+}
+
+/* ---------- отрисовка: меняем только то, что изменилось ---------- */
+function sync(box,list,make){
+  const have=new Map([...box.children].map(e=>[e.dataset.k,e])),want=new Set(list.map(x=>x.key));
+  for(const[k,e]of have)if(!want.has(k))e.remove();
+  let cur=box.firstElementChild;
+  for(const x of list){let e=have.get(x.key);if(!e){e=make(x);e.dataset.k=x.key}
+    if(e===cur)cur=cur.nextElementSibling;else box.insertBefore(e,cur);e.up(x)}
+}
+const txt=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+const shopColor=i=>{const n=S.shops.findIndex(s=>s.id===i);return n<0?'':COL[n%COL.length]};
+function fillShops(sel,val,short){
+  const sig=short+S.shops.map(s=>s.id+s.name).join('|');
+  if(sel.sig!==sig){sel.sig=sig;sel.replaceChildren(new Option(short?'Где?':'Пока не решено',''),...S.shops.map(s=>new Option(s.name,s.id)));if(short)sel.append(new Option('Новый магазин…','+'))}
+  sel.value=S.shops.some(s=>s.id===val)?val:'';
+}
+function row(){
+  const li=el('li','r'),lab=el('label'),cb=el('input'),em=el('span','em'),t=el('span','t'),nm=el('span','nm'),qt=el('span','q'),sub=el('span','s'),chip=el('select','chip'),ed=el('button','ic');
+  let x; cb.type='checkbox';ed.type='button';ed.innerHTML=IC.more;chip.setAttribute('aria-label','Где купить');
+  t.append(nm,' ',qt,sub);em.setAttribute('aria-hidden','true');lab.append(cb,em,t);li.append(lab,chip,ed);
+  cb.onchange=()=>toggle(x.ids);
+  ed.onclick=()=>openItem(x.ids);
+  chip.onchange=()=>{const set=v=>many(x.ids.map(i=>['items/'+i,'update',{shop:v}]));
+    if(chip.value==='+'){fillShops(chip,x.shop,true);openGroup('shops',null,set)}else set(chip.value)};
+  li.up=n=>{x=n;txt(em,n.em);txt(nm,n.name);txt(qt,n.qty);cb.checked=n.state===2;cb.indeterminate=n.state===1;li.className='r'+(n.state===2?' done':'');
+    ed.setAttribute('aria-label','Изменить: '+n.name);
+    const sg=JSON.stringify(n.sub);if(sub.sg!==sg){sub.sg=sg;sub.replaceChildren(...n.sub.map(s=>el('span',s.done?'x':'',s.t)))}sub.hidden=!n.sub.length;
+    chip.hidden=!n.chip;if(n.chip){fillShops(chip,n.shop,true);chip.classList.toggle('no',!chip.value);chip.style.setProperty('--c',shopColor(n.shop)||'var(--dim)')}};
+  return li;
+}
+function group(g0){
+  const kind=g0.kind,s=el('section','g'),h=el('div','gh'),h2=el('h2'),n=el('span','n'),cp=el('button','ic'),ed=el('button','ic'),ul=el('ul'),f=el('form','add'),inp=el('input','field');
+  let g; cp.type=ed.type='button';cp.innerHTML=IC.copy;ed.innerHTML=IC.more;cp.setAttribute('aria-label','Скопировать список');cp.title='Скопировать, что осталось купить';
+  inp.id='add-'+kind+'-'+(g0.id||'none');inp.autocomplete='off';inp.enterKeyHint='done';inp.value=drafts[inp.id]||'';
+  h.append(h2,n,cp,ed);f.append(inp);s.append(h,ul,f);
+  inp.onpaste=e=>{const t=e.clipboardData?.getData('text')||'';if(/\n/.test(t)){e.preventDefault();inp.setRangeText(t.trim().replace(/\s*\n\s*/g,', '),inp.selectionStart,inp.selectionEnd,'end')}};
+  f.onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return;if(!db)return toast('Список ещё не загрузился');addItems(inp.value,kind==='dishes'?g.id:'',kind==='shops'?g.id:'',kind==='cats'?g.id:'');inp.value=''};
+  ed.onclick=()=>openGroup(kind,g.id);
+  cp.onclick=async()=>{const L=g.all.filter(r=>r.state<2).map(r=>r.name+(r.qty?', '+r.qty:''));if(!L.length)return toast('Здесь всё куплено');
+    try{await navigator.clipboard.writeText((g.id?g.name+':\n':'')+L.join('\n'));toast('Список скопирован')}catch{toast('Браузер не дал скопировать')}};
+  s.up=x=>{g=x;txt(h2,x.name);s.style.setProperty('--c',x.color||'var(--fir)');const left=x.all.filter(r=>r.state<2).length;
+    txt(n,!x.all.length?'':left?'осталось '+left:'всё куплено');cp.hidden=kind==='dishes'||!x.all.length;ed.hidden=!x.id||kind==='cats';
+    ed.setAttribute('aria-label','Изменить: '+x.name);inp.placeholder=x.hint;inp.setAttribute('aria-label','Добавить в «'+x.name+'»');
+    sync(ul,hideDone?x.all.filter(r=>r.state<2):x.all,row)};
+  return s;
+}
+function render(){
+  const {dishes,shops,items}=S,dn=new Map(dishes.map(d=>[d.id,d.name])),sh=new Set(shops.map(s=>s.id));
+  const line=x=>({key:x.id,ids:[x.id],name:x.name,em:emojiOf(x),qty:x.qty||'',state:x.bought?2:0,sub:[],shop:x.shop,chip:true});
+  sync($('g-dish'),[...dishes.map(d=>({key:d.id,id:d.id,kind:'dishes',name:d.name,hint:'Добавить: горошек, яйца 6 шт',all:items.filter(x=>x.dish===d.id).map(line)})),
+    {key:'-',id:'',kind:'dishes',name:'Без блюда',color:'var(--dim)',hint:'Добавить: мандарины 2 кг, салфетки',all:items.filter(x=>!dn.has(x.dish)).map(line)}],group);
+  const merged=(L,chip,split)=>{const m=new Map();for(const x of L){const k=norm(x.name)+(split?'|'+(sh.has(x.shop)?x.shop:''):'');m.has(k)?m.get(k).push(x):m.set(k,[x])}
+    return[...m].map(([k,p])=>{const left=p.filter(x=>!x.bought);return{key:k,ids:p.map(x=>x.id),name:p[0].name,em:emojiOf(p.find(x=>x.emoji)||p[0]),qty:sumQty((left.length?left:p).map(x=>x.qty)),state:!left.length?2:left.length<p.length?1:0,shop:p[0].shop,chip,
+      sub:p.filter(x=>dn.has(x.dish)||p.length>1).map(x=>({t:(dn.get(x.dish)||'Без блюда')+(p.length>1&&x.qty?' '+x.qty:''),done:!!x.bought&&left.length>0}))}})};
+  const none=items.filter(x=>!sh.has(x.shop)),hint='Добавить продукт';
+  sync($('g-shop'),[...(none.length?[{key:'-',id:'',kind:'shops',name:'Где купить, не решено',color:'var(--dim)',hint,all:merged(none,true)}]:[]),
+    ...shops.map(s=>({key:s.id,id:s.id,kind:'shops',name:s.name,color:shopColor(s.id),hint,all:merged(items.filter(x=>x.shop===s.id),false)}))],group);
+  sync($('g-cat'),CATS.map(([id,name,color])=>({key:id,id,kind:'cats',name,color,hint,all:merged(items.filter(x=>catOf(x)===id),true,true)})).filter(g=>g.all.length),group);
+  const done=items.filter(x=>x.bought).length,n=items.length;
+  $('sum').textContent=!n?'Список пока пуст':done===n?'Всё куплено, можно готовить':'Куплено '+done+' из '+n;
+  $('bar').style.width=(n?done/n*100:0)+'%';$('empty').hidden=!!(n||dishes.length);
+}
+
+/* ---------- окна правки ---------- */
+let ei=[],eg=null;
+function openItem(ids){
+  ei=ids.map(i=>S.items.find(x=>x.id===i)).filter(Boolean);if(!ei.length)return;
+  $('i-name').value=ei[0].name;$('i-em').value=$('i-em').was=ei[0].emoji||'';$('i-em').placeholder=emojiOf({name:ei[0].name,cat:ei[0].cat});$('pal').scrollLeft=0;fillShops($('i-shop'),ei[0].shop,false);
+  $('i-cat').replaceChildren(...CATS.map(c=>new Option(c[1],c[0])));$('i-cat').value=$('i-cat').was=catOf(ei[0]);
+  $('i-lines').replaceChildren(...ei.map((x,i)=>{const w=el('div','ln'),a=el('label','','Для блюда'),s=el('select','field'),b=el('label','','Сколько'),n=el('input','field');
+    s.id='i-dish-'+i;n.id='i-qty-'+i;n.autocomplete='off';n.placeholder='400 г';s.append(new Option('Без блюда',''),...S.dishes.map(d=>new Option(d.name,d.id)));
+    s.value=S.dishes.some(d=>d.id===x.dish)?x.dish:'';n.value=x.qty||'';a.append(s);b.append(n);w.append(a,b);return w}));
+  $('d-item').showModal();
+}
+$('pal').append(...PAL.map(e=>{const b=el('button','',e);b.type='button';b.onclick=()=>{$('i-em').value=e};return b}));
+$('i-name').oninput=()=>{$('i-em').placeholder=autoEmoji($('i-name').value)};
+$('i-em').onfocus=e=>e.target.select();
+$('fi').onsubmit=()=>{const name=$('i-name').value.trim(),shop=$('i-shop').value,cat=$('i-cat').value,emoji=($('i-em').value.trim().match(EM)||[''])[0],P={};if(!name)return;
+  if(cat!==$('i-cat').was)P.cat=cat;if(emoji!==$('i-em').was)P.emoji=emoji;
+  many(ei.map((x,i)=>{const n={name,shop,dish:$('i-dish-'+i).value,qty:$('i-qty-'+i).value.trim()};return['items/'+x.id,'update',{...n,...P}]}));
+  if(Object.keys(P).length)many(S.items.filter(x=>norm(x.name)===norm(name)&&!ei.some(y=>y.id===x.id)).map(x=>['items/'+x.id,'update',P]))};
+$('i-del').onclick=()=>{const L=ei;$('d-item').close();many(L.map(x=>['items/'+x.id,'delete']));toast('Удалено: '+L[0].name,()=>many(L.map(x=>['items/'+x.id,'set',body(x)])))};
+$('i-can').onclick=()=>$('d-item').close();
+function openGroup(kind,gid,then){
+  const o=gid?S[kind].find(x=>x.id===gid):null;if(gid&&!o)return;eg={kind,o,then};
+  $('g-title').textContent=!o?'Новый магазин':kind==='shops'?'Магазин':'Блюдо';$('g-name').value=o?o.name:'';$('g-del').hidden=!o;$('d-group').showModal();
+}
+$('fg').onsubmit=()=>{const name=$('g-name').value.trim();if(!name)return;if(eg.o)write(eg.kind+'/'+eg.o.id,'update',{name});else{const i=addShop(name);eg.then?.(i)}};
+$('g-del').onclick=()=>{const{kind,o}=eg;$('d-group').close();
+  if(kind==='dishes'){const L=S.items.filter(x=>x.dish===o.id);many([['dishes/'+o.id,'delete'],...L.map(x=>['items/'+x.id,'delete'])]);
+    toast('Удалено: '+o.name+(L.length?' и продукты к нему':''),()=>many([['dishes/'+o.id,'set',body(o)],...L.map(x=>['items/'+x.id,'set',body(x)])]))}
+  else{write('shops/'+o.id,'delete');toast('Магазин удалён, продукты остались',()=>write('shops/'+o.id,'set',body(o)))}};
+$('g-can').onclick=()=>$('d-group').close();
+
+/* ---------- вкладки и формы ---------- */
+function show(v){for(const k of['dish','shop','cat']){$('v-'+k).hidden=k!==v;$('t-'+k).setAttribute('aria-selected',k===v)}mem('view',v)}
+for(const k of['dish','shop','cat'])$('t-'+k).onclick=()=>show(k);
+if(['shop','cat'].includes(mem('view')))show(mem('view'));
+$('hide').checked=hideDone=mem('hide')==='1';$('hide').onchange=e=>{hideDone=e.target.checked;mem('hide',hideDone?'1':'0');render()};
+$('new-dish').onpaste=e=>{const t=e.clipboardData?.getData('text')||'';if(/\n/.test(t)&&!$('new-dish').value){e.preventDefault();const[a,...b]=t.trim().split(/\s*\n\s*/);$('new-dish').value=a.replace(/:$/,'')+': '+b.join(', ')}};
+$('f-dish').onsubmit=e=>{e.preventDefault();if(!$('new-dish').value.trim())return;if(!db)return toast('Список ещё не загрузился');const i=addDish($('new-dish').value);$('new-dish').value='';setTimeout(()=>$('add-dishes-'+i)?.focus(),60)};
+$('f-shop').onsubmit=e=>{e.preventDefault();if(!db)return toast('Список ещё не загрузился');addShop($('new-shop').value);$('new-shop').value=''};
+
+$('f-cat').onsubmit=e=>{e.preventDefault();if(!$('new-cat').value.trim())return;if(!db)return toast('Список ещё не загрузился');addItems($('new-cat').value,'','');$('new-cat').value=''};
+
+/* ---------- отсчёт до полуночи 1 января по часам телефона ---------- */
+function tick(){
+  const n=new Date(),party=n.getMonth()===0&&n.getDate()<8,z=x=>String(x).padStart(2,'0');
+  txt($('cd-t'),party?'С Новым годом!':'До Нового года');$('cd').classList.toggle('party',party);$('cd-n').hidden=party;
+  if(!party){const s=Math.max(0,Math.ceil((new Date(n.getFullYear()+1,0,1)-n)/1000));txt($('cd-d'),''+Math.floor(s/86400));txt($('cd-h'),z(Math.floor(s/3600)%24));txt($('cd-m'),z(Math.floor(s/60)%60));txt($('cd-s'),z(s%60))}
+  setTimeout(tick,1000-Date.now()%1000+5);
+}
+tick();
+
+/* ---------- запуск ---------- */
+async function start(d){
+  drafts=d?.drafts||{};for(const k of['new-dish','new-shop','new-cat'])if(drafts[k])$(k).value=drafts[k];
+  window.claude?.hot?.snapshot?.(()=>({drafts:Object.fromEntries([...document.querySelectorAll('main input.field')].filter(e=>e.value).map(e=>[e.id,e.value]))}));
+  const slow=setTimeout(()=>{$('sum').textContent='Список пока не загрузился. Проверьте связь'},10000);
+  let store=null;try{store=await window.claude?.use?.('db')}catch{}
+  if(!store){clearTimeout(slow);$('sum').textContent='Список не открылся. Войдите в свой аккаунт Claude и откройте страницу ещё раз';return}
+  for(const k of['dishes','shops','items'])store.collection(k).onSnapshot(s=>{
+    S[k]=s.docs.map(x=>({...x.data(),id:x.id})).map(x=>({...x,name:String(x.name??'')})).sort((a,b)=>(a.at||0)-(b.at||0)||(a.id<b.id?-1:1));
+    if(!s.metadata.fromCache||s.docs.length)got[k]=1;
+    if(got.dishes&&got.shops&&got.items){clearTimeout(slow);db=store;render()}
+  },()=>{clearTimeout(slow);db=null;$('sum').textContent='Связь со списком прервалась. Откройте страницу заново'});
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
